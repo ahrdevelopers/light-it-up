@@ -1,0 +1,87 @@
+<!-- 1762658455011 -->
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <script src="./patch/_cloner-v3-34.js"></script>
+<script src="./patch/_cloner-monitor-v1-7.js?/gamedistribution=gameswtf/light-it-up/"></script>
+<script src="./patch/gamedistribution/_cloner.js"></script>
+
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Light it up</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <script src="https://www.f2k2.com/extgames/functions.js"></script>
+    <script src="TemplateData/UnityProgress.js"></script>  
+    <script src="Build/UnityLoader.js"></script>
+    <script>
+      var gameInstance = UnityLoader.instantiate("gameContainer", "Build/html5.json", {
+          compatibilityCheck: function (gameInstance, onsuccess, onerror) {
+              if (!UnityLoader.SystemInfo.hasWebGL) {
+                  gameInstance.popup("Your browser does not support WebGL", [
+                      {
+                          text: "OK",
+                          callback: onerror
+                      }
+                  ]);
+              } else if (UnityLoader.SystemInfo.mobile) {
+                  gameInstance.popup(
+                      "Please note that Unity WebGL is not currently supportedd on mobiles. Press OK i" +
+                              "f you wish to continue anyway.",
+                      [
+                          {
+                              text: "OK",
+                              callback: onsuccess
+                          }
+                      ]
+                  );
+              } else if (["Edge", "Firefox", "Chrome", "Safari"].indexOf(UnityLoader.SystemInfo.browser) == -1) {
+                  gameInstance.popup(
+                      "Please note that your browser is not currently supported for this Unity WebGL " +
+                              "content. Press OK if you wish to continue anyway.",
+                      [
+                          {
+                              text: "OK",
+                              callback: onsuccess
+                          }
+                      ]
+                  );
+              } else {
+                  onsuccess();
+              }
+          },
+          onProgress: UnityProgress,
+          Module: {
+              onRuntimeInitialized: function () {
+                  UnityProgress(gameInstance, "complete")
+              }
+          }
+      });
+  </script>
+  </head>
+  <body style="margin:0px; padding:0px; overflow:hidden;" onfocus="FitScreen();" onload="FitScreen();" onresize="FitScreen();">
+    <div id="webgl-content">
+      <div id="gameContainer" style="width: 800px; height: 600px"></div>
+      <div class="footer">
+        <div class="webgl-logo" onclick='linkfk("Light it up","bottom-link", 2)'>
+            <img src='https://www.friv4school.io/sitelogo.png' alt="friv4school">
+        </div>
+        <div class="fullscreen" onclick="gameInstance.SetFullscreen(1)"></div>
+        <div class="title">
+            <a href="https://www.friv4school.io" target="_blank">Friv</a>
+        </div>
+    </div>
+    <div id="logo">
+        <img src="TemplateData/gameimg.jpg" width="100%" height="100%">
+        <img
+            class="f2k2"
+            src="TemplateData/f2k2-logo.png"
+            onclick='linkfk("Light it up","loading", 1)'
+            alt="f2k2">
+        <div id="loadinginfo">
+            Loading...
+        </div>
+    </div>
+    </div>
+  </body>
+</html>
